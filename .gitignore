@@ -48,4 +48,4 @@ venv.bak/
 images/
 *.png
 *.jpg
-*.pdf
+# *.pdf

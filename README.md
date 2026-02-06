@@ -1,20 +1,29 @@
-# Customer Churn Analysis
+# Telco Customer Churn Analysis
 
-## Project Overview
-This project provides a comprehensive analysis of customer churn for a telecommunications provider. The goal is to identify key churn drivers and formulate data-driven retention strategies. We analyze demographic data, account information, and service usage patterns to uncover actionable business insights.
+End-to-end analysis pipeline identifying customer attrition drivers. Includes SQL data transformation, Python-based EDA, and automated reporting.
 
-## Key Findings
-- **Overall Churn Rate:** ~26.5%
-- **High Risk Segments:** Users on **Month-to-Month contracts** and those subscribing to **Fiber Optic** internet services.
-- **Critical Period:** The first 6 months of tenure usually see the highest attrition rates.
+## Overview
+Analysis of 7k+ customer records to determine retention opportunities. The pipeline processes raw CSV data, stores it in SQLite for segmentation analysis, and generates executive summaries via FPDF.
+
+## Key Metrics
+- **Churn Rate:** 26.5%
+- **Risk Segments:** Month-to-Month contracts, Fiber Optic users.
+- **Attrition Peak:** 0-6 months tenure.
+
+## Features
+- **Exploratory Data Analysis (EDA):** Python/Pandas implementation.
+- **SQL Analysis:** Dedicated SQL module transforming raw CSV data into actionable insights using complex queries (CASE, Aggregations, Grouping).
+- **Automated Reporting:** PDF Generation pipeline.
 
 ## Repository Structure
 ```
 ├── data/                   # Dataset (Telco Customer Churn)
-├── notebooks/              # Jupyter Notebooks for EDA and detailed analysis
-├── src/                    # Source code for analysis modules (if applicable)
-├── images/                 # Generated visualizations for reports
-├── generate_report.py      # Script to generate the PDF executive summary
+├── src/                    # Source code (churn_analysis.py)
+├── tests/                  # Unit tests
+├── notebooks/              # Jupyter Notebooks
+├── run_pipeline.py         # Main execution script
+├── requirements.txt        # Dependencies
+└── README.md               # Documentation
 ├── requirements.txt        # Python dependencies
 └── README.md               # Project documentation
 ```
@@ -35,22 +44,27 @@ This project provides a comprehensive analysis of customer churn for a telecommu
    pip install -r requirements.txt
    ```
 
-### Usage
-**Run the Analysis:**
-Launch the Jupyter Notebook to view the interactive exploratory analysis:
+### Quick Start
+
+1. **Install:**
 ```bash
-jupyter notebook notebooks/01_EDA.ipynb
+pip install -r requirements.txt
 ```
 
-**Generate PDF Report:**
-Run the generation script to create a standalone PDF executive summary:
+2. **Run Pipeline:**
 ```bash
-python generate_report.py
+python run_pipeline.py
 ```
-The report will be saved as `Customer_Churn_Analysis_Report.pdf`.
+*Generates `Customer_Churn_Analysis_Report.pdf`*
+
+3. **Tests:**
+```bash
+pytest
+```
 
 ## Technologies Used
 - **Pandas & NumPy:** Data manipulation and numerical operations.
+- **SQLite3:** Database management and SQL querying.
 - **Matplotlib & Seaborn:** Data visualization.
 - **FPDF:** Programmatic PDF report generation.
 
